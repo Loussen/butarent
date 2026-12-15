@@ -32,30 +32,25 @@
     <main>
         <div class="bg-sec-100 ">
             {{-- hero --}}
-            <div class="flex justify-center md:py-28 py-12 mx-auto max-w-screen-xl">
-                <div class="flex  flex-col justify-center md:w-3/5  mx-12 md:ms-20 md:mx-0">
-                    <p class="mb-3 text-center text-sm font-semibold uppercase tracking-wide text-pr-500 md:text-start">
+            <div class="home-hero mx-auto max-w-screen-xl">
+                <div class="home-hero-copy">
+                    <p class="home-hero-eyebrow">
                         {{ setting('home.hero_tagline', __('Rent a Car')) }} · {{ setting('home.hero_location', 'Azerbaijan') }}
                     </p>
-                    <h1 class=" md:text-start text-center  font-car font-bold text-gray-900 mb-8  md:text-7xl text-4xl ">
-                        <span class="text-pr-400"> {{ setting('home.hero_title_accent', __('EASY')) }}
-                        </span>{{ setting('home.hero_title', __('AND FAST WAY TO RENT YOUR CAR')) }}
+                    <h1 class="home-hero-title">
+                        <span>{{ setting('home.hero_title_accent', __('EASY')) }}</span>
+                        {{ setting('home.hero_title', __('AND FAST WAY TO RENT YOUR CAR')) }}
                     </h1>
-                    <div class="md:w-3/5 md:hidden">
+                    <div class="home-hero-media home-hero-media-mobile">
                         <img loading="lazy" class="home-hero-img" src="{{ setting('home.hero_image', '/images/home-hero.jpg') }}" alt="{{ setting('home.hero_tagline', __('Rent a car')) }} — ButaRent car rental">
                     </div>
-                    <p class="text-justify md:mx-0 mx-8 ">{{ setting('home.hero_text', __('Whether you are planning a weekend getaway or a long trip, we have you covered. With our wide selection of vehicles and convenient booking system, renting a car has never been this effortless.')) }}</p>
-                    <div class="flex justify-center md:justify-start mt-12 md:w-2/3 me-12 md:-ms-12">
-                        <a href="/cars">
-                            <button
-                                class="bg-pr-400 p-2 border-2 border-white rounded-md text-white hover:bg-pr-500 w-32 md:me-12 md:mx-12 mx-7 font-bold ">{{ setting('home.hero_cta_cars', __('CARS')) }}</button>
-                        </a>
-                        <a href="/contact_us">
-                            <button class="border-2 border-pr-400 text-black w-32 p-2 rounded-md hover:bg-sec-400">{{ setting('home.hero_cta_contact', __('CONTACT US')) }}</button>
-                        </a>
+                    <p class="home-hero-text">{{ setting('home.hero_text', __('Whether you are planning a weekend getaway or a long trip, we have you covered. With our wide selection of vehicles and convenient booking system, renting a car has never been this effortless.')) }}</p>
+                    <div class="home-hero-actions">
+                        <a href="/cars" class="home-hero-btn home-hero-btn-primary">{{ setting('home.hero_cta_cars', __('CARS')) }}</a>
+                        <a href="/contact_us" class="home-hero-btn home-hero-btn-ghost">{{ setting('home.hero_cta_contact', __('CONTACT US')) }}</a>
                     </div>
                 </div>
-                <div class="md:w-3/5 hidden md:block">
+                <div class="home-hero-media home-hero-media-desktop">
                     <img loading="lazy" class="home-hero-img" src="{{ setting('home.hero_image', '/images/home-hero.jpg') }}" alt="{{ setting('home.hero_tagline', __('Rent a car')) }} — ButaRent fleet">
                 </div>
             </div>
@@ -82,13 +77,100 @@
                 @endforeach
             </div>
             <style>
+                .home-hero {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                    align-items: center;
+                    padding: 2.5rem 1rem 2rem;
+                }
+                .home-hero-copy {
+                    display: flex;
+                    flex-direction: column;
+                    min-width: 0;
+                }
+                .home-hero-eyebrow {
+                    margin: 0 0 0.75rem;
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                    color: #c02b30;
+                    text-align: center;
+                }
+                .home-hero-title {
+                    margin: 0 0 1rem;
+                    font-family: Rubik, ui-sans-serif, system-ui, sans-serif;
+                    font-weight: 700;
+                    font-size: clamp(1.75rem, 4vw, 3.25rem);
+                    line-height: 1.15;
+                    color: #111827;
+                    text-align: center;
+                }
+                .home-hero-title span { color: #D53338; }
+                .home-hero-text {
+                    margin: 0;
+                    color: #374151;
+                    line-height: 1.6;
+                    text-align: justify;
+                }
+                .home-hero-actions {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.75rem;
+                    justify-content: center;
+                    margin-top: 1.5rem;
+                }
+                .home-hero-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-width: 8rem;
+                    padding: 0.7rem 1rem;
+                    border-radius: 0.375rem;
+                    border: 2px solid #D53338;
+                    font-weight: 700;
+                    text-decoration: none;
+                    text-align: center;
+                }
+                .home-hero-btn-primary {
+                    background: #D53338;
+                    color: #fff;
+                }
+                .home-hero-btn-primary:hover { background: #c02b30; border-color: #c02b30; color: #fff; }
+                .home-hero-btn-ghost {
+                    background: #fff;
+                    color: #111827;
+                }
+                .home-hero-btn-ghost:hover { background: #f5f5f6; }
+                .home-hero-media { min-width: 0; }
+                .home-hero-media-desktop { display: none; }
+                .home-hero-media-mobile { display: block; margin: 0.5rem 0 1rem; }
                 .home-hero-img {
                     display: block;
                     width: 100%;
-                    max-height: 480px;
+                    aspect-ratio: 4 / 3;
+                    max-height: 420px;
                     object-fit: cover;
-                    object-position: center 40%;
+                    object-position: center;
                     border-radius: 0.75rem;
+                }
+                @media (min-width: 768px) {
+                    .home-hero {
+                        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+                        gap: 2rem;
+                        padding: 4rem 1.25rem;
+                    }
+                    .home-hero-eyebrow,
+                    .home-hero-title { text-align: left; }
+                    .home-hero-actions { justify-content: flex-start; }
+                    .home-hero-media-mobile { display: none; }
+                    .home-hero-media-desktop { display: block; }
+                    .home-hero-img {
+                        aspect-ratio: 4 / 3;
+                        max-height: 440px;
+                        height: 100%;
+                    }
                 }
                 .cars-grid {
                     display: grid;
