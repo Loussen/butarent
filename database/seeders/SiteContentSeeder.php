@@ -29,7 +29,7 @@ class SiteContentSeeder extends Seeder
             ['key' => 'home.hero_cta_contact', 'group' => 'home_hero', 'type' => 'text', 'label' => 'Hero button: Contact', 'sort_order' => 70,
                 'value_az' => 'ƏLAQƏ', 'value_en' => 'CONTACT US', 'value_ru' => 'КОНТАКТЫ'],
             ['key' => 'home.hero_image', 'group' => 'home_hero', 'type' => 'image', 'label' => 'Hero image', 'sort_order' => 80,
-                'value_az' => '/images/home car.png', 'value_en' => '/images/home car.png', 'value_ru' => '/images/home car.png'],
+                'value_az' => '/images/home-hero.png', 'value_en' => '/images/home-hero.png', 'value_ru' => '/images/home-hero.png'],
 
             // Cars section
             ['key' => 'home.cars_heading', 'group' => 'home_cars', 'type' => 'text', 'label' => 'Cars section heading', 'sort_order' => 10,
@@ -131,7 +131,7 @@ class SiteContentSeeder extends Seeder
             ['key' => 'social.instagram', 'group' => 'social', 'type' => 'url', 'label' => 'Instagram URL', 'sort_order' => 20,
                 'value_az' => '', 'value_en' => '', 'value_ru' => ''],
             ['key' => 'social.whatsapp', 'group' => 'social', 'type' => 'url', 'label' => 'WhatsApp URL', 'sort_order' => 30,
-                'value_az' => '', 'value_en' => '', 'value_ru' => ''],
+                'value_az' => 'https://wa.me/994997777675', 'value_en' => 'https://wa.me/994997777675', 'value_ru' => 'https://wa.me/994997777675'],
             ['key' => 'social.telegram', 'group' => 'social', 'type' => 'url', 'label' => 'Telegram URL', 'sort_order' => 40,
                 'value_az' => '', 'value_en' => '', 'value_ru' => ''],
             ['key' => 'social.youtube', 'group' => 'social', 'type' => 'url', 'label' => 'YouTube URL', 'sort_order' => 50,

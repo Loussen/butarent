@@ -1,3 +1,44 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --brand-red: #D53338;
+    --brand-red-hover: #c02b30;
+    --brand-red-dark: #a82529;
+    --brand-red-soft: #fdebec;
+    --brand-charcoal: #303030;
+}
+
+/* Force primary palette to logo red (covers stale/missing utility builds) */
+.bg-pr-50 { background-color: #fef5f5 !important; }
+.bg-pr-100 { background-color: #fdebec !important; }
+.bg-pr-200 { background-color: #f5b4b6 !important; }
+.bg-pr-300 { background-color: #ea7a7e !important; }
+.bg-pr-400 { background-color: var(--brand-red) !important; }
+.bg-pr-500 { background-color: var(--brand-red-hover) !important; }
+.bg-pr-600 { background-color: var(--brand-red-dark) !important; }
+.hover\:bg-pr-50:hover { background-color: #fef5f5 !important; }
+.hover\:bg-pr-200:hover { background-color: #f5b4b6 !important; }
+.hover\:bg-pr-400:hover { background-color: var(--brand-red) !important; }
+.hover\:bg-pr-500:hover { background-color: var(--brand-red-hover) !important; }
+.hover\:bg-pr-600:hover { background-color: var(--brand-red-dark) !important; }
+.text-pr-300 { color: #ea7a7e !important; }
+.text-pr-400 { color: var(--brand-red) !important; }
+.text-pr-500 { color: var(--brand-red-hover) !important; }
+.text-pr-600 { color: var(--brand-red-dark) !important; }
+.text-pr-700 { color: #8f1f23 !important; }
+.hover\:text-pr-500:hover,
+.hover\:text-pr-600:hover { color: var(--brand-red-hover) !important; }
+.border-pr-200 { border-color: #f5b4b6 !important; }
+.border-pr-400 { border-color: var(--brand-red) !important; }
+.border-pr-500 { border-color: var(--brand-red-hover) !important; }
+.hover\:border-pr-400:hover { border-color: var(--brand-red) !important; }
+.ring-pr-200 { --tw-ring-color: #f5b4b6 !important; }
+.ring-pr-300 { --tw-ring-color: #ea7a7e !important; }
+.ring-pr-400 { --tw-ring-color: var(--brand-red) !important; }
+.focus\:ring-pr-200:focus { --tw-ring-color: #f5b4b6 !important; }
+.focus\:ring-pr-400:focus,
+.focus\:ring-pr-500:focus { --tw-ring-color: var(--brand-red) !important; }
+.focus\:border-pr-500:focus { border-color: var(--brand-red) !important; }
+.focus-visible\:outline-pr-400:focus-visible { outline-color: var(--brand-red) !important; }

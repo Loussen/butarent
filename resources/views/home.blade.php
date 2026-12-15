@@ -41,8 +41,8 @@
                         <span class="text-pr-400"> {{ setting('home.hero_title_accent', __('EASY')) }}
                         </span>{{ setting('home.hero_title', __('AND FAST WAY TO RENT YOUR CAR')) }}
                     </h1>
-                    <div class="md:w-3/5 md:hidden  ">
-                        <img loading="lazy" src="{{ setting('home.hero_image', '/images/home car.png') }}" alt="{{ setting('home.hero_tagline', __('Rent a car')) }} — ButaRent car rental">
+                    <div class="md:w-3/5 md:hidden">
+                        <img loading="lazy" class="home-hero-img" src="{{ setting('home.hero_image', '/images/home-hero.png') }}" alt="{{ setting('home.hero_tagline', __('Rent a car')) }} — ButaRent car rental">
                     </div>
                     <p class="text-justify md:mx-0 mx-8 ">{{ setting('home.hero_text', __('Whether you are planning a weekend getaway or a long trip, we have you covered. With our wide selection of vehicles and convenient booking system, renting a car has never been this effortless.')) }}</p>
                     <div class="flex justify-center md:justify-start mt-12 md:w-2/3 me-12 md:-ms-12">
@@ -55,8 +55,8 @@
                         </a>
                     </div>
                 </div>
-                <div class="md:w-3/5 hidden md:block  ">
-                    <img loading="lazy" src="{{ setting('home.hero_image', '/images/home car.png') }}" alt="{{ setting('home.hero_tagline', __('Rent a car')) }} — ButaRent fleet">
+                <div class="md:w-3/5 hidden md:block">
+                    <img loading="lazy" class="home-hero-img" src="{{ setting('home.hero_image', '/images/home-hero.png') }}" alt="{{ setting('home.hero_tagline', __('Rent a car')) }} — ButaRent fleet">
                 </div>
             </div>
 
@@ -82,6 +82,14 @@
                 @endforeach
             </div>
             <style>
+                .home-hero-img {
+                    display: block;
+                    width: 100%;
+                    max-height: 520px;
+                    object-fit: cover;
+                    object-position: center;
+                    border-radius: 0.75rem;
+                }
                 .cars-grid {
                     display: grid;
                     grid-template-columns: 1fr;

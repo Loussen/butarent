@@ -478,6 +478,58 @@
     @endif
 
 
+    @unless ($isAdminUser && $isAdminArea)
+        @php
+            $whatsappFloat = setting('social.whatsapp') ?: 'https://wa.me/994997777675';
+            if (! str_starts_with($whatsappFloat, 'http')) {
+                $digits = preg_replace('/\D+/', '', $whatsappFloat);
+                $whatsappFloat = 'https://wa.me/' . ltrim($digits, '0');
+            }
+        @endphp
+        <a href="{{ $whatsappFloat }}"
+            class="whatsapp-float"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.47 14.38c-.29-.14-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.29-.74.93-.9 1.12-.17.19-.33.21-.62.07-.29-.14-1.22-.45-2.33-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.33.43-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.48h-.55c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43s1.02 2.82 1.17 3.01c.14.19 2.01 3.07 4.87 4.3.68.29 1.21.47 1.62.6.68.21 1.3.18 1.79.11.55-.08 1.7-.7 1.94-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.19-.55-.33zM12.04 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.45 1.27 4.91L2.05 22l5.17-1.35a9.95 9.95 0 0 0 4.82 1.23h.01c5.54 0 10.04-4.5 10.04-10.04C22.11 6.5 17.58 2 12.04 2z"/>
+            </svg>
+        </a>
+        <style>
+            .whatsapp-float {
+                position: fixed;
+                right: 1.1rem;
+                bottom: 1.1rem;
+                z-index: 60;
+                width: 56px;
+                height: 56px;
+                border-radius: 9999px;
+                background: #25D366;
+                color: #fff;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+                text-decoration: none;
+                transition: transform .15s ease, background .15s ease;
+            }
+            .whatsapp-float svg {
+                width: 30px;
+                height: 30px;
+                fill: currentColor;
+                display: block;
+            }
+            .whatsapp-float:hover,
+            .whatsapp-float:focus-visible {
+                background: #1ebe57;
+                transform: translateY(-2px) scale(1.04);
+                outline: none;
+            }
+            @media (min-width: 768px) {
+                .whatsapp-float { right: 1.5rem; bottom: 1.5rem; }
+            }
+        </style>
+    @endunless
 </body>
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
 <script>

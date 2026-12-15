@@ -89,7 +89,7 @@
     .car-search-field input:focus,
     .car-search-field select:focus {
         border-color: #D53338;
-        box-shadow: 0 0 0 2px rgba(255, 155, 0, 0.15);
+        box-shadow: 0 0 0 2px rgba(213, 51, 56, 0.18);
     }
     .car-search-actions {
         display: flex;
@@ -151,7 +151,7 @@
     .car-search-form .ts-wrapper.focus .ts-control,
     .car-search-form .ts-wrapper.input-active .ts-control {
         border-color: #D53338 !important;
-        box-shadow: 0 0 0 2px rgba(255, 155, 0, 0.15) !important;
+        box-shadow: 0 0 0 2px rgba(213, 51, 56, 0.18) !important;
     }
     .car-search-form .ts-wrapper .ts-control input {
         min-width: 0 !important;
