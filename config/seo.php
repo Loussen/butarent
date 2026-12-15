@@ -11,7 +11,7 @@ return [
         'SEO_DEFAULT_KEYWORDS',
         'rent a car, car rental, rent car Azerbaijan, cheap car rental, hire a car, SUV rental, airport car rental, ButaRent, avtomobil icarəsi, maşın kirayəsi, аренда авто'
     ),
-    'og_image' => env('SEO_OG_IMAGE', '/images/home-hero.png'),
+    'og_image' => env('SEO_OG_IMAGE', '/images/home-hero.jpg'),
     'twitter_handle' => env('SEO_TWITTER', '@butarent'),
     'locale_map' => [
         'az' => 'az_AZ',
