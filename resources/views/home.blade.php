@@ -56,18 +56,14 @@
             </div>
 
             {{-- Cars Section --}}
-            <div class="mx-auto max-w-screen-xl">
-                <div class="flex align-middle justify-center">
-                    <hr class=" mt-8 h-0.5 w-2/5 bg-pr-500">
-                    <h2 class="my-2 mx-8  p-2 font-car font-bold text-pr-400 text-lg ">{{ setting('home.cars_heading', __('Popular rental cars')) }}</h2>
-                    <hr class=" mt-8 h-0.5 w-2/5 bg-pr-500">
-                    <hr>
+            <div class="mx-auto max-w-screen-xl px-4">
+                <div class="home-section-head">
+                    <span class="home-section-line" aria-hidden="true"></span>
+                    <h2>{{ setting('home.cars_heading', __('Popular rental cars')) }}</h2>
+                    <span class="home-section-line" aria-hidden="true"></span>
                 </div>
-                <div class="   md:mr-16 mr-4 mb-4 flex justify-end">
-                    <a href="/cars">
-                        <button
-                            class="border-2 border-pr-400 text-black w-16 p-1 rounded-md hover:bg-pr-400 hover:text-white">{{ setting('home.cars_see_all', __('See All')) }}</button>
-                    </a>
+                <div class="mb-4 flex justify-end">
+                    <a href="/cars" class="home-section-more">{{ setting('home.cars_see_all', __('See All')) }}</a>
                 </div>
             </div>
 
@@ -171,6 +167,49 @@
                         max-height: 440px;
                         height: 100%;
                     }
+                }
+                .home-section-head {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    margin: 1.5rem 0 0.75rem;
+                }
+                .home-section-head h2 {
+                    margin: 0;
+                    flex: 0 1 auto;
+                    max-width: 100%;
+                    font-family: Rubik, ui-sans-serif, system-ui, sans-serif;
+                    font-size: clamp(1rem, 2.2vw, 1.25rem);
+                    font-weight: 700;
+                    color: #D53338;
+                    text-align: center;
+                    white-space: nowrap;
+                    line-height: 1.3;
+                }
+                .home-section-line {
+                    flex: 1 1 0;
+                    height: 2px;
+                    background: #D53338;
+                    min-width: 1.5rem;
+                }
+                .home-section-more {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-width: 4rem;
+                    padding: 0.35rem 0.75rem;
+                    border: 2px solid #D53338;
+                    border-radius: 0.375rem;
+                    color: #111827;
+                    font-weight: 500;
+                    text-decoration: none;
+                }
+                .home-section-more:hover {
+                    background: #D53338;
+                    color: #fff;
+                }
+                @media (max-width: 480px) {
+                    .home-section-head h2 { white-space: normal; }
                 }
                 .cars-grid {
                     display: grid;
