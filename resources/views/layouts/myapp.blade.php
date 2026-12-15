@@ -444,12 +444,11 @@
                 color: #ffffff;
             }
             .site-footer-top {
-                position: fixed;
-                right: 1.25rem;
-                bottom: 5.5rem;
-                z-index: 61;
-                width: 48px;
-                height: 48px;
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 42px;
+                height: 42px;
                 border: 0;
                 border-radius: 9999px;
                 background: #D53338;
@@ -459,9 +458,6 @@
                 align-items: center;
                 justify-content: center;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            }
-            @media (min-width: 768px) {
-                .site-footer-top { right: 1.65rem; bottom: 6rem; }
             }
             .site-footer-top svg {
                 width: 18px;
